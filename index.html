@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="海购网上商城。搜索商品、领取优惠和查看订单。">
+<title>海购 · 网上商城</title>
+<link rel="icon" href="assets/haigou.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="corruption.css">
+<script src="shop.js" defer></script>
+<script src="corruption.js" defer></script>
+<script src="aftermath.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap top-inner">
+    <div><span class="region"><span data-icon="pin"></span>中国大陆</span><span class="greeting">你好，欢迎来到海购</span></div>
+    <nav aria-label="账户导航"><button class="refresh" type="button" data-action="refresh" aria-label="刷新"><span data-icon="refresh"></span>刷新</button><button data-action="orders">我的订单</button><button data-action="favorites">收藏夹</button><button data-action="help">购物帮助</button></nav>
+  </div>
+</div>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="./" aria-label="海购首页" data-action="home">
+      <img src="assets/haigou.svg" alt="黑色握手与购物篮" width="64" height="58">
+      <span><strong>海购</strong><small>HAIGOU</small></span>
+    </a>
+    <div class="search-area">
+      <form id="search-form" class="search" role="search">
+        <span data-icon="search"></span><input type="search" aria-label="搜索商品" id="search" placeholder="搜索商品、类目或店铺" autocomplete="off"><button type="submit">搜 索</button>
+      </form>
+      <div class="suggestions" aria-label="热门搜索"><button data-query="外套">冬季外套</button><button data-query="耳机">无线耳机</button><button data-query="咖啡">咖啡豆</button><button data-query="台灯">桌面台灯</button><button data-query="运动鞋">运动鞋</button></div>
+    </div>
+    <button class="cart-top" data-action="cart"><span data-icon="cart"></span>购物车 <b id="cart-count">0</b></button>
+  </div>
+</header>
+<div class="nav-band">
+  <nav class="wrap main-nav" aria-label="商城导航">
+    <button class="all-menu" data-action="categories" aria-expanded="true"><span data-icon="menu"></span> 全部商品分类</button>
+    <div class="nav-links"><button data-action="home" class="current">首页</button><button data-mode="deals">今日特价</button><button data-mode="new">新品上架</button><button data-cat="数码家电">数码馆</button><button data-cat="家居百货">家居馆</button><button data-cat="食品饮料">食品馆</button></div>
+  </nav>
+</div>
+<main class="wrap">
+  <section class="market" aria-label="商城精选">
+    <aside id="categories" class="categories" aria-label="商品分类"></aside>
+    <div class="promotion">
+      <section id="hero" class="hero" aria-label="本期活动">
+        <div class="hero-copy">
+          <span class="campaign"><i></i><span id="campaign"></span></span>
+          <h1 id="hero-title"></h1><p id="hero-desc"></p>
+          <button class="hero-link" id="hero-link"></button>
+        </div>
+        <div class="hero-controls" id="hero-controls"></div>
+      </section>
+      <div class="benefits">
+        <span><span data-icon="truck"></span> 商品包邮</span><span><span data-icon="shield"></span> 购物保障</span><span><span data-icon="headset"></span> 购物指南</span>
+      </div>
+    </div>
+    <aside class="side" aria-label="领券与活动">
+      <div class="coupon-panel">
+        <div class="coupon-head"><h2>新人领券</h2><span data-icon="ticket"></span></div>
+        <div class="coupon-body"><div><small>¥</small><b>20</b></div><span>满 199 元可用<br><small>全场通用 · 限领 1 张</small></span></div>
+        <button data-action="coupon" id="coupon-button">立即领取</button>
+      </div>
+      <button class="mini promo-coffee" data-cat="食品饮料"><span><strong>咖啡时间</strong><small>精选烘焙豆</small></span><span data-icon="chevron"></span></button>
+      <button class="mini promo-digital" data-cat="数码家电"><span><strong>桌面焕新</strong><small>数码好物精选</small></span><span data-icon="chevron"></span></button>
+    </aside>
+  </section>
+  <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="catalog-head">
+      <h2 id="catalog-title">为你推荐</h2>
+      <div class="tabs" id="tabs" aria-label="筛选商品"></div>
+      <label class="sort"><span>排序</span><select id="sort" aria-label="商品排序"><option value="default">综合排序</option><option value="sales">销量优先</option><option value="up">价格从低到高</option><option value="down">价格从高到低</option></select></label>
+    </div>
+    <div id="products" class="products"></div>
+  </section>
+</main>
+<footer class="wrap footer"><strong>海购</strong><button data-action="help">购物帮助</button></footer>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-head"><h2 id="modal-title"></h2><button class="close" data-action="close" aria-label="关闭">×</button></div>
+  <div class="modal-body" id="modal-body"></div>
+</dialog>
+<div role="status" id="toast" class="toast"></div>
+</body>
+</html>
