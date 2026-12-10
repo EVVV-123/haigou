@@ -108,7 +108,9 @@ const allGoods = [...goods,...searchGoods,...fumoGoods];
 const byId = new Map(allGoods.map((item) => [item.id,item]));
 const keyFor = (id, variant) => `${id}:${variant}`;
 const asset = (name) => window.HAIGOU_IMAGES?.[name] ?? `assets/${name}.jpg`;
-const productPhoto = (item) => item.photo ? (window.HAIGOU_SEARCH_IMAGES?.[item.photo] ?? 'assets/' + item.photo) : asset(item.id);
+const previewPath = (file) => 'assets/previews/' + file.replace(/\.(png|jpeg)$/i,'.jpg');
+const productPhoto = (item) => item.photo ? (window.HAIGOU_PREVIEWS?.[item.photo] ?? previewPath(item.photo)) : asset(item.id);
+const originalPhoto = (item) => window.HAIGOU_SEARCH_IMAGES?.[item.photo] ?? 'assets/' + item.photo;
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
 const dataKey = 'haigou-market-v1';
@@ -161,7 +163,7 @@ function renderOcean() {
   scene.className = 'ocean-scene';
   const photo = document.createElement('img');
   photo.alt = '蓝色海面和天空';
-  photo.src = window.HAIGOU_ART?.ocean ?? 'assets/ocean.jpeg';
+  photo.src = window.HAIGOU_ART?.ocean ?? previewPath('ocean.jpeg');
   const surface = document.createElement('canvas');
   surface.className = 'ocean-flesh';
   surface.width = 105;
@@ -224,7 +226,7 @@ function renderCatalog() {
     const saved = state.favorites.includes(item.id);
     return `<article class="product">
       <button class="product-link" data-product="${item.id}">
-        <span class="product-media${item.photo === null ? ' empty-photo' : ''}">${item.photo === null ? '' : `<img class="product-photo${item.containPhoto ? ' contain-photo' : ''}" src="${productPhoto(item)}" alt="" ${index >= 5 ? 'loading="lazy"' : ''}>`}</span>
+        <span class="product-media${item.photo === null ? ' empty-photo' : ''}">${item.photo === null ? '' : `<img class="product-photo${item.containPhoto ? ' contain-photo' : ''}" src="${productPhoto(item)}" alt="" ${!item.photo && index >= 5 ? 'loading="lazy"' : ''}>`}</span>
         <span class="product-info"><span class="product-name">${item.name}</span>
         <span class="tagline">${item.tag ? `<span class="tag">${item.tag}</span>` : ''}<span>${item.delivery}</span></span>
         <span class="price-line"><span class="price"><small>¥</small>${price(item.price)}</span>${item.old === null ? '' : `<span class="old">¥${price(item.old)}</span>`}${item.sold === null ? '' : `<span class="sales">已售 ${item.sold}</span>`}</span>
@@ -259,6 +261,7 @@ function showProduct(id) {
     ${item.photo === null ? '' : `<img class="${item.containPhoto ? 'contain-photo' : ''}" src="${productPhoto(item)}" alt="${item.name}">`}
     <div>${item.store ? '<span class="store">' + item.store + '</span>' : ''}<h3>${item.name}</h3>
       <p>${item.description}</p>
+      ${item.photo?.endsWith('.png') ? `<a class="original-photo-link" href="${originalPhoto(item)}" target="_blank" rel="noopener">查看原图</a>` : ''}
       <span class="price"><small>¥</small>${price(item.price)}</span> ${item.old === null ? '' : `<span class="old">¥${price(item.old)}</span>`}
       <p>${item.delivery}${item.sold === null ? '' : ` · 已售 ${item.sold} 件`}</p>
       <form id="detail-form" data-id="${id}">
@@ -336,6 +339,19 @@ function showOrders(message='') {
     </article>`).join('');
   openModal('我的订单', (message ? `<p class="dialog-notice" role="status">${message}</p>` : '') + (content || '<div class="empty">还没有订单。</div>'));
 }
+
+// Retry only failed image requests from this site's own asset folder.
+const retriedPhotos = new WeakSet();
+const assetRoot = new URL('assets/',document.baseURI);
+document.addEventListener('error',(event) => {
+  const photo = event.target;
+  if (!(photo instanceof HTMLImageElement) || retriedPhotos.has(photo) || !photo.src) return;
+  const url = new URL(photo.src);
+  if (url.origin !== assetRoot.origin || !url.pathname.startsWith(assetRoot.pathname)) return;
+  retriedPhotos.add(photo);
+  url.searchParams.set('retry','1');
+  photo.src = url.href;
+},true);
 
 $('#search-form').addEventListener('submit',(event) => {
   event.preventDefault();

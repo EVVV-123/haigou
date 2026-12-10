@@ -42,3 +42,6 @@ dialog{padding:0;border:1px solid var(--line);border-radius:8px;width:min(735px,
 .product-photo.contain-photo,.detail img.contain-photo{object-fit:contain;background:#ebebea}
 .detail-without-photo{grid-template-columns:1fr}
 .cart-empty-photo{align-self:stretch;min-height:45px;border-radius:4px;background:#f0f1f2}
+
+.original-photo-link{display:inline-block;margin:0 10px 10px 0;color:#235b72;font-size:14px;text-decoration:underline}
+[data-corruption-terminal] .original-photo-link{display:none}
