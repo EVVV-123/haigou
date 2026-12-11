@@ -54,6 +54,7 @@ function makeProduct([id,name,category,store,price,old,sold,variants,tag,descrip
 }
 
 const searchGoods = [
+  ...window.HAIGOU_BETA.rows,
   ['look-chen','陈海生','家居百货',null,30,null,null,['照片'],'','黑白的海面。','look-chen.jpeg','包邮',true],
   ['look-lin','林秀兰','家居百货',null,30,null,null,['照片'],'','阴天的海面。','look-lin.jpeg','包邮',true],
   ['look-zhou','周宁','家居百货',null,30,null,null,['照片'],'','雾中的海面。','look-zhou.jpeg','包邮',true],
@@ -87,6 +88,7 @@ const fumoGoods = [
 });
 
 const searchResults = new Map([
+  ...window.HAIGOU_BETA.results,
   ['look',['look-chen','look-lin','look-zhou']],
   ['fumo',fumoGoods.map((item) => item.id)],
   ['2008.6.23',['market-date']],
@@ -113,7 +115,7 @@ const productPhoto = (item) => item.photo ? (window.HAIGOU_PREVIEWS?.[item.photo
 const originalPhoto = (item) => window.HAIGOU_SEARCH_IMAGES?.[item.photo] ?? 'assets/' + item.photo;
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
-const dataKey = 'haigou-market-v1';
+const dataKey = 'haigou-market-beta-v1';
 let state = {favorites:[],cart:[],orders:[],coupon:'none'};
 try {
   const saved = JSON.parse(localStorage.getItem(dataKey));
@@ -207,8 +209,12 @@ function renderCatalog() {
     return;
   }
 
+  if (mode === 'all' && query.toLowerCase().replace(/\s+/g,' ') === 'untrodden by human traces') {
+    $('#products').innerHTML = '<p class="empty">恭喜，目前的线索已完全调查完毕</p>';
+    return;
+  }
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const curated = mode === 'all' ? searchResults.get(query.toLowerCase()) : undefined;
+  const curated = mode === 'all' ? searchResults.get(query.toLowerCase().replace(/\s+/g,' ')) : undefined;
   const catalog = curated ? curated.map((id) => byId.get(id)) : mode === 'favorites' ? allGoods : goods;
   const filtered = catalog.filter((item) =>
     (!category || item.category === category) &&
@@ -235,6 +241,9 @@ function renderCatalog() {
       <button class="favorite ${saved ? 'saved' : ''}" data-favorite="${item.id}" aria-label="收藏 ${item.name}" aria-pressed="${saved}">${icon('heart')}</button>
     </article>`;
   }).join('') : `<div class="empty"><p>${mode === 'favorites' && !category ? '收藏夹还是空的。' : '没有找到符合条件的商品。'}</p><button class="secondary" data-action="home">逛全部商品</button></div>`;
+  if (mode === 'all' && query === '诺亚方舟') {
+    $('#products').insertAdjacentHTML('afterbegin','<div class="beta-merchant-hit"><span><strong>诺亚方舟</strong><small>商家</small></span><a href="#merchant">进入店铺</a></div>');
+  }
 }
 
 function browse({nextCategory='',nextMode='all',term='',scroll=true}={}) {
