@@ -36,3 +36,11 @@ body.beta-archive>header,body.beta-archive>.topbar,body.beta-archive>.footer{dis
 .beta-record p{margin:14px 0;color:#c7c7c7}
 .beta-record mark{color:#eee;background:transparent}
 @media(max-width:580px){.beta-sheet{padding:15px}.beta-id{grid-template-columns:1fr;gap:14px}.beta-fish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.beta-id-photo img{max-height:200px}.top-inner nav{gap:8px}.top-inner nav button{white-space:nowrap}}
+
+.beta-mobile-contact{display:none}
+@media(max-width:580px){
+  body:not(.beta-route) .top-inner nav a[href="#contact"]{display:none}
+  .search-links{display:flex;align-items:center;gap:10px}
+  .search-links .suggestions{flex:1;min-width:0;padding-top:0}
+  .beta-mobile-contact{display:inline-flex;align-items:center;flex:none;min-height:36px;padding:0 4px;color:#27343c;font-size:13px;white-space:nowrap}
+}
