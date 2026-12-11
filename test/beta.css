@@ -35,5 +35,4 @@ body.beta-archive>header,body.beta-archive>.topbar,body.beta-archive>.footer{dis
 .beta-record{line-height:1.9}
 .beta-record p{margin:14px 0;color:#c7c7c7}
 .beta-record mark{color:#eee;background:transparent}
-.beta-sound{position:fixed;z-index:12;bottom:12px;right:12px;padding:10px 16px;border:1px solid #d16d62;background:#210b0c;color:#fff;border-radius:5px;font-weight:700;font-size:14px}
 @media(max-width:580px){.beta-sheet{padding:15px}.beta-id{grid-template-columns:1fr;gap:14px}.beta-fish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.beta-id-photo img{max-height:200px}.top-inner nav{gap:8px}.top-inner nav button{white-space:nowrap}}

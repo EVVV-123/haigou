@@ -130,7 +130,7 @@
   function applyText() {
     const walker = document.createTreeWalker(body,NodeFilter.SHOW_TEXT,{
       acceptNode(node) {
-        return node.nodeValue.trim() && !node.parentElement.closest('script,style,.corruption-effects,.beta-sound')
+        return node.nodeValue.trim() && !node.parentElement.closest('script,style,.corruption-effects')
           ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });

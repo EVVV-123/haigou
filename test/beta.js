@@ -59,8 +59,6 @@
 
   let audio;
   let track;
-  let audioButton;
-  let muted = false;
   function stopSound() {
     if (track) {
       track.stop();
@@ -68,7 +66,7 @@
     }
   }
   function startSound() {
-    if (track || muted) return;
+    if (track) return;
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return;
     audio ??= new Audio();
@@ -80,6 +78,8 @@
     let phase=0;
     let random=32721;
     let low=0;
+    let held=0;
+    const holdSamples = Math.max(2,Math.round(audio.sampleRate/10000));
     for(let i=0;i<length;i++){
       const t=i/audio.sampleRate;
       phase+=2*Math.PI*(620+180*Math.sin(t*2.9)+36*Math.sin(t*51))/audio.sampleRate;
@@ -88,7 +88,11 @@
       low+=.08*(noise-low);
       const edge=Math.min(1,t/.12,(seconds-t)/.15);
       const cry=.44+.56*Math.sin(Math.PI*t/seconds)**2;
-      wave[i]=edge*cry*(.29*Math.sin(phase)+.18*Math.sin(2.031*phase)+.11*Math.sin(3.127*phase)+.2*(noise-low));
+      const voice=.29*Math.sin(phase)+.18*Math.sin(2.031*phase)+.11*Math.sin(3.127*phase)+.2*(noise-low);
+      const driven=Math.tanh(2.45*voice)*.84;
+      if (i % holdSamples === 0) held=Math.round(driven*25)/25;
+      const dropout=.58+.42*Math.max(0,Math.sin(t*17.5+.85*Math.sin(t*4.2)))**.32;
+      wave[i]=edge*cry*dropout*(.72*held+.28*driven);
     }
     const volume=audio.createGain();
     volume.gain.value=.15;
@@ -101,18 +105,6 @@
   }
   document.querySelector('[data-action=refresh]').addEventListener('click',()=>{
     if (!document.body.hasAttribute('data-corruption-terminal')) return;
-    if (!audioButton) {
-      audioButton=document.createElement('button');
-      audioButton.className='beta-sound';
-      audioButton.type='button';
-      audioButton.textContent='关闭尖叫';
-      audioButton.addEventListener('click',()=>{
-        muted=!muted;
-        audioButton.textContent=muted?'开启尖叫':'关闭尖叫';
-        if(muted)stopSound();else startSound();
-      });
-      document.body.append(audioButton);
-    }
     startSound();
   });
   window.addEventListener('pagehide',stopSound);
