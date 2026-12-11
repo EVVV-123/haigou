@@ -37,7 +37,7 @@
   };
   for (const person of people) {
     results.set(person.code, Array.from({length:8},(_,index) => product(
-      'case-' + person.id + '-' + (index+1),person.date,30,'beta-horror-' + person.id + '.jpeg',
+      'case-' + person.id + '-' + (index+1),person.date,30,'beta-horror-' + person.id + '-v2.jpeg',
       {description:'归档照片 · 副本 ' + String(index+1).padStart(2,'0')}
     )));
   }

@@ -54,7 +54,7 @@
       results.innerHTML = term === '海购客服' ? '<p><strong>海购客服</strong><br>订单、配送及售后咨询 · 09:00–21:00</p>' : '<p>没有找到该客服。请核对姓名后重试。</p>';
       return;
     }
-    results.innerHTML = `<article class="beta-id"><div><h2>${identity.name}</h2><dl><dt>归档编号</dt><dd>${identity.number}</dd><dt>登记岗位</dt><dd>${identity.role}</dd><dt>资料状态</dt><dd>存档</dd></dl><p>联系电话 <span class="beta-phone">${identity.phone}</span></p></div><div class="beta-id-photos"><figure><img src="${picture('beta-id-' + identity.id)}" alt="证件照片"><figcaption>登记照片</figcaption></figure><figure><img src="${picture('beta-horror-' + identity.id)}" alt="异常复核照片"><figcaption>复核照片</figcaption></figure></div></article>`;
+    results.innerHTML = `<article class="beta-id"><div><h2>${identity.name}</h2><dl><dt>归档编号</dt><dd>${identity.number}</dd><dt>登记岗位</dt><dd>${identity.role}</dd><dt>资料状态</dt><dd>存档</dd></dl><p>联系电话 <span class="beta-phone">${identity.phone}</span></p></div><figure class="beta-id-photo"><img src="${picture('beta-id-' + identity.id)}" alt="证件照片"><figcaption>登记照片</figcaption></figure></article>`;
   });
 
   let audio;
